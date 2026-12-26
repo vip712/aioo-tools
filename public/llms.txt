@@ -1,0 +1,21 @@
+# AIOO · The Crypto Toolkit with Verified Fees
+
+> Free crypto calculators, live BTC fees and ETH gas, exchange fee comparisons and wallet reviews re-verified with dates, plus 1-on-1 help paid in USDT or USDC. No sign-up.
+
+## Tools and pages
+
+- [Home](https://aioo.duckdns.org/): Free crypto calculators and live network fees
+- [Fee comparison](https://aioo.duckdns.org/fee-comparison/): Exchange trading and withdrawal fees compared
+- [Reviews](https://aioo.duckdns.org/reviews/): Wallet and service reviews, re-verified with dates
+- [Hardware wallet reviews](https://aioo.duckdns.org/reviews/hardware-wallets/)
+- [Software wallet reviews](https://aioo.duckdns.org/reviews/software-wallets/)
+- [Airdrop calendar](https://aioo.duckdns.org/airdrop-calendar/)
+
+## Services
+
+- Custom research and briefings, and resource matchmaking, paid in USDT or USDC.
+- AIOO sells information and connection only. It never holds or moves client funds.
+
+## Notes
+
+- Sitemap: https://aioo.duckdns.org/sitemap.xml

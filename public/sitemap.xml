@@ -4,7 +4,33 @@
 
   <url>
        <loc>https://aioo.duckdns.org/</loc>
-       <lastmod>2026-10-07T05:33:18+00:00</lastmod>
+       <lastmod>2026-12-07T16:25:16+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
+  <url>
+       <loc>https://aioo.duckdns.org/fee-comparison/</loc>
+       <lastmod>2026-12-07T16:25:16+00:00</lastmod>
+       <priority>0.9000</priority>
+  </url>
+  <url>
+       <loc>https://aioo.duckdns.org/reviews/</loc>
+       <lastmod>2026-12-07T16:25:16+00:00</lastmod>
+       <priority>0.9000</priority>
+  </url>
+  <url>
+       <loc>https://aioo.duckdns.org/reviews/hardware-wallets/</loc>
+       <lastmod>2026-12-07T16:25:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://aioo.duckdns.org/reviews/software-wallets/</loc>
+       <lastmod>2026-12-07T16:25:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://aioo.duckdns.org/airdrop-calendar/</loc>
+       <lastmod>2026-12-07T16:25:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+
 </urlset>

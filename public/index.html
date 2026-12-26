@@ -1,159 +1,493 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="pill">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIOO · 加密工具矩阵 Crypto Tool Matrix — 免费工具 + 咨询 + 课程</title>
-<meta name="description" content="一个工具，一个页面。BTC手续费估算、ETH Gas实时、汇率换算、钱包二维码、收益计算 — 免费即用。需要更深帮助？USDT/USDC付费咨询与定制开发。">
-<link rel="stylesheet" href="styles.css">
+<title>AIOO · The Crypto Toolkit with Verified Fees — Free Calculators, Fee Comparison, USDT Consultation</title>
+<meta name="description" content="AIOO: free crypto calculators, live BTC fees and ETH gas, exchange fee comparisons and wallet reviews re-verified with dates, plus 1-on-1 help paid in USDT or USDC. No sign-up.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#0c0a08">
+<link rel="canonical" href="https://aioo.duckdns.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a08'/%3E%3Cpath d='M14 44a20 20 0 0 1 36 0' fill='none' stroke='%23c9a45a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIOO">
+<meta property="og:title" content="AIOO · The Crypto Toolkit with Verified Fees">
+<meta property="og:description" content="Free crypto calculators, live network fees, exchange fee comparisons and wallet reviews with verification dates. 1-on-1 help in USDT.">
+<meta property="og:url" content="https://aioo.duckdns.org/">
+<meta name="twitter:card" content="summary">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js"><link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AIOO","url":"https://aioo.duckdns.org/","description":"Free crypto tools with verified fee data: calculators, live network fees, exchange fee comparisons, wallet reviews, and 1-on-1 consultation paid in USDT or USDC.","inLanguage":["en","zh"]}
+</script>
+<link rel="stylesheet" href="/styles.css?v=20261207b">
 </head>
 <body>
-<!-- aioo-member-cta --><div class="aioo-member-cta" style="position:fixed;top:80px;right:14px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><a href="/members/?lang=zh" style="background:#f59e0b;color:#1a1a1a;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28)">会员注册 · 免费试用30天</a><a href="/members/?lang=zh" style="background:rgba(13,20,36,.92);color:#e8eef7;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;line-height:1;text-decoration:none;border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 14px rgba(0,0,0,.28)">会员登录</a></div>
+<a class="skip" href="#tools"><span class="en">Skip to the tools</span><span class="zh">跳到工具区</span></a>
 <header class="nav">
-  <div class="logo">AIOO<span>.</span></div>
-  <nav>
-    <a href="#tools">免费工具</a><a href="#services">付费服务</a><a href="#pricing">价格</a><a href="/members/?lang=zh">会员注册 · 免费30天</a><a href="#pay">扫码付款</a><a href="#course">课程候补</a><a href="#faq">FAQ</a><a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">Telegram 客服</a>
-  </nav>
-  <a class="btn small" href="#pricing">USDT 付款咨询 →</a>
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="AIOO home"><svg width="30" height="18" viewBox="0 0 64 36" aria-hidden="true"><path d="M6 32a26 26 0 0 1 52 0" fill="none" stroke="#c9a45a" stroke-width="7" stroke-linecap="round"/></svg>AIOO</a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-tools">
+        <a href="#tools" aria-haspopup="true"><span class="en">Tools</span><span class="zh">工具</span></a>
+        <div class="tools-panel">
+          <a href="#tool-conv"><b><span class="en">Price converter</span><span class="zh">币价换算</span></b><span><span class="en">BTC, ETH, USDT and fiat at live rates</span><span class="zh">BTC、ETH、USDT 与法币实时换算</span></span></a>
+          <a href="#tool-btc"><b><span class="en">Bitcoin fees</span><span class="zh">BTC 手续费</span></b><span><span class="en">Mempool tiers in sat/vB and dollars</span><span class="zh">内存池档位，sat/vB 与美元成本</span></span></a>
+          <a href="#tool-eth"><b><span class="en">Ethereum gas</span><span class="zh">ETH Gas</span></b><span><span class="en">Live Gwei and transfer cost</span><span class="zh">实时 Gwei 与转账成本</span></span></a>
+          <a href="#tool-qr"><b><span class="en">Wallet QR</span><span class="zh">钱包二维码</span></b><span><span class="en">Any address as a QR code</span><span class="zh">任意地址生成二维码</span></span></a>
+          <a href="#tool-pnl"><b><span class="en">Profit calculator</span><span class="zh">盈亏计算</span></b><span><span class="en">Buy, sell, quantity, result</span><span class="zh">买入、卖出、数量、结果</span></span></a>
+          <a href="#tool-pay"><b><span class="en">Payment request</span><span class="zh">收款单</span></b><span><span class="en">USDT amount and network preset</span><span class="zh">预设金额与网络的 USDT 收款码</span></span></a>
+        </div>
+      </div>
+      <a href="#reviews"><span class="en">Reviews</span><span class="zh">测评</span></a>
+      <a href="#services"><span class="en">Services</span><span class="zh">服务</span></a>
+      <a href="#pricing"><span class="en">Pricing</span><span class="zh">定价</span></a>
+      <a href="#pay"><span class="en">Pay</span><span class="zh">付款</span></a>
+      <a href="#faq">FAQ</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langEn" aria-pressed="true" onclick="setLang('en')">EN</button>
+        <button type="button" id="langZh" aria-pressed="false" onclick="setLang('zh')">中文</button>
+      </div>
+      <a class="btn btn--primary btn--sm" href="#tools"><span class="en">Use the free tools</span><span class="zh">使用免费工具</span></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </header>
-
-<section class="hero">
-  <div class="badge">FREE TOOLS · PAY IN CRYPTO · NO SIGN-UP</div>
-  <h1>一个工具，解决一个问题。<br><span>10秒用完，即走。</span></h1>
-  <p class="sub">BTC 手续费估算、ETH Gas 实时、币价换算、钱包收款二维码、盈亏计算 — 全部免费、无需注册。<br>卡在更复杂的问题上？用 USDT / USDC 预约 1对1，把问题一次解决。</p>
-  <div class="cta">
-    <a class="btn primary" href="#tools">立即用免费工具 ↓</a>
-    <a class="btn ghost" href="#services">我有问题要咨询</a>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#tools"><span class="en">Tools</span><span class="zh">工具</span></a>
+  <a href="#reviews"><span class="en">Reviews</span><span class="zh">测评</span></a>
+  <a href="#services"><span class="en">Services</span><span class="zh">服务</span></a>
+  <a href="#pricing"><span class="en">Pricing</span><span class="zh">定价</span></a>
+  <a href="#pay"><span class="en">Pay</span><span class="zh">付款</span></a>
+  <a href="#faq">FAQ</a>
+  <div class="lang-toggle" role="group" aria-label="Language" style="align-self:flex-start;margin-top:14px">
+    <button type="button" id="langEnM" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button type="button" id="langZhM" aria-pressed="false" onclick="setLang('zh')">中文</button>
   </div>
-  <div class="trust">✓ 无需注册 &nbsp; ✓ 数据走公开API &nbsp; ✓ 支持 USDT / USDC / BTC / ETH &nbsp; ✓ 中英文</div>
-  <div class="live-price" id="livePrice">正在加载实时价格 BTC / ETH / USDT ...</div>
-</section>
-
-<section id="tools" class="section">
-  <h2>🛠 免费工具矩阵</h2>
-  <p class="section-sub">每个工具都是获客入口：用户搜问题进来 → 免费解决小问题 → 遇到大问题自然付费咨询。这就是稳定流量模型。</p>
-
-  <div class="grid">
-    <!-- Price Converter -->
-    <div class="card">
-      <h3>💱 币价换算器</h3>
-      <label>金额 <input id="convAmount" type="number" value="1"></label>
-      <label>从 <select id="convFrom"><option>BTC</option><option>ETH</option><option selected>USDT</option><option>USDC</option></select></label>
-      <label>到 <select id="convTo"><option selected>USD</option><option>CNY</option><option>EUR</option><option>BTC</option><option>ETH</option></select></label>
-      <button onclick="convertPrice()">换算</button>
-      <div class="result" id="convResult">输入后点击换算（实时 CoinGecko 价格）</div>
+</div>
+<main id="top">
+<!-- HERO -->
+<section class="hero" data-enter aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="notice" data-rise="1"><i></i><span class="en">Fees re-verified 2026-12-07</span><span class="zh">费率数据核实于 2026-12-07</span></span>
+      <h1 id="hero-h" data-rise="2"><span class="en">The crypto toolkit with <span class="gold">verified fees</span></span><span class="zh">加密工具，费率<span class="gold">逐项核实</span></span></h1>
+      <p class="lead" data-rise="3"><span class="en">Six free calculators, live network fees and exchange comparisons with a verification date on every figure. No sign-up. Book a 1-on-1 in USDT when a tool is not enough.</span><span class="zh">六个免费计算器、实时网络费率与交易所费率对比，每个数字都标注核实日期。无需注册。工具解决不了的问题，用 USDT 预约 1 对 1。</span></p>
+      <div class="hero-cta" data-rise="4">
+        <a class="btn btn--primary" href="#tools"><span class="en">Use the free tools</span><span class="zh">使用免费工具</span></a>
+        <a class="btn" href="/fee-comparison/"><span class="en">Compare exchange fees</span><span class="zh">对比交易所费率</span></a>
+      </div>
+      <div class="trust-line" data-rise="4">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9a45a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="en">No sign-up</span><span class="zh">无需注册</span></span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9a45a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="en">Public API data</span><span class="zh">公开 API 数据</span></span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9a45a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>USDT · USDC · BTC · ETH · XMR</span>
+      </div>
     </div>
-
-    <!-- BTC Fee -->
-    <div class="card">
-      <h3>⛽ BTC 手续费估算</h3>
-      <p>当前网络推荐费率（mempool.space 实时）</p>
-      <button onclick="loadBtcFee()">刷新费率</button>
-      <div class="result" id="btcFee">点击刷新获取：快 / 中 / 慢 三档 sat/vB</div>
-    </div>
-
-    <!-- ETH Gas -->
-    <div class="card">
-      <h3>🔥 ETH Gas 实时</h3>
-      <p>通过公共 RPC 节点查询当前 Gas Price</p>
-      <button onclick="loadEthGas()">刷新 Gas</button>
-      <div class="result" id="ethGas">点击刷新获取 Gwei 与普通转账预估成本</div>
-    </div>
-
-    <!-- QR -->
-    <div class="card">
-      <h3>📷 钱包收款二维码</h3>
-      <label>钱包地址 / 任意文本 <input id="qrText" placeholder="粘贴你的钱包地址"></label>
-      <button onclick="makeQr()">生成二维码</button>
-      <div class="result center" id="qrResult">二维码会显示在这里，可截图收款</div>
-    </div>
-
-    <!-- Profit -->
-    <div class="card">
-      <h3>📈 盈亏计算器</h3>
-      <label>买入价 <input id="buyPrice" type="number" placeholder="10000"></label>
-      <label>卖出价 <input id="sellPrice" type="number" placeholder="12000"></label>
-      <label>数量 <input id="qty" type="number" placeholder="0.5"></label>
-      <button onclick="calcProfit()">计算盈亏</button>
-      <div class="result" id="profitResult">算算这笔赚了多少、涨幅 %</div>
-    </div>
-
-    <!-- Payment Generator -->
-    <div class="card highlight">
-      <h3>💳 生成 USDT 收款单</h3>
-      <label>金额 (USDT) <input id="payAmount" type="number" value="29"></label>
-      <label>网络 <select id="payNetwork"><option value="USDT_TRC20">USDT · TRC-20 (波场, 推荐)</option><option value="USDT_ERC20">USDT · ERC-20 (以太坊)</option><option value="USDT_BEP20">USDT · BEP-20 (BNB Chain)</option><option value="USDT_POLYGON">USDT · Polygon</option><option value="USDT_ARBITRUM">USDT · Arbitrum</option><option value="USDT_OPTIMISM">USDT · Optimism</option><option value="USDC_ERC20">USDC · ERC-20 / EVM</option><option value="ETH">ETH · EVM</option><option value="BTC_SEGWIT">BTC · SegWit (bc1)</option><option value="BTC_LEGACY">BTC · Legacy</option><option value="XMR">XMR · 门罗币</option></select></label>
-      <button onclick="makePayment()">生成收款二维码</button>
-      <div class="result center" id="payResult">商家/自由职业者可直接发给客户收款</div>
+    <div class="panel-wrap" data-rise="3">
+      <div class="app" aria-label="Live network data">
+        <div class="app-bar"><i></i><i></i><i></i><b>AIOO LIVE</b><span class="upd" id="livePrice">…</span></div>
+        <div class="app-body">
+          <div class="price-row">
+            <div class="price-cell"><div class="sym">BTC / USD</div><div class="val" id="pxBtc">—</div><div class="chg" id="chgBtc"></div></div>
+            <div class="price-cell"><div class="sym">ETH / USD</div><div class="val" id="pxEth">—</div><div class="chg" id="chgEth"></div></div>
+          </div>
+          <canvas id="spark" width="640" height="86" aria-hidden="true"></canvas>
+          <div class="fee-grid">
+            <div class="fee-cell"><div class="k"><span class="en">BTC FEE · FAST</span><span class="zh">BTC 费率 · 快</span></div><div class="v" id="heroBtcFee">—</div><div class="s" id="heroBtcFeeUsd"></div></div>
+            <div class="fee-cell"><div class="k"><span class="en">BTC FEE · 1 HOUR</span><span class="zh">BTC 费率 · 1 小时</span></div><div class="v" id="heroBtcFeeSlow">—</div><div class="s" id="heroBtcFeeSlowUsd"></div></div>
+            <div class="fee-cell"><div class="k">ETH GAS</div><div class="v" id="heroGas">—</div><div class="s" id="heroGasUsd"></div></div>
+          </div>
+          <div class="mini-conv">
+            <div><label for="heroConvAmt"><span class="en">Convert</span><span class="zh">换算</span></label><input id="heroConvAmt" type="number" value="1" min="0" step="any" inputmode="decimal"></div>
+            <div><label for="heroConvFrom"><span class="en">From</span><span class="zh">从</span></label><select id="heroConvFrom"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option><option>USD</option><option>CNY</option><option>EUR</option></select></div>
+            <div><label for="heroConvTo"><span class="en">To</span><span class="zh">到</span></label><select id="heroConvTo"><option>USD</option><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option><option>CNY</option><option>EUR</option></select></div>
+          </div>
+          <div class="mini-conv" style="border-top:0;padding-top:10px;margin-top:0;grid-template-columns:1fr"><div class="out" id="heroConvOut" aria-live="polite">—</div></div>
+        </div>
+      </div>
+      <div class="float-card"><b>0%</b> <span class="en">Bitfinex maker and taker fees, standard schedule. Re-verified 2026-12-07.</span><span class="zh">Bitfinex 现货 maker/taker 费率，标准档。核实于 2026-12-07。</span></div>
     </div>
   </div>
 </section>
-
-<section id="services" class="section alt">
-  <h2>💼 工具解决不了的，我来解决</h2>
-  <div class="grid">
-    <div class="card"><h3>1对1问题咨询</h3><p>钱包使用、转账翻车、交易所选择、工具选型、职场/行业问题结合咨询。先用免费工具自查，解决不了再约我，不浪费你钱。</p></div>
-    <div class="card"><h3>定制小工具开发</h3><p>你有个重复算、重复查的烦事？做成一个页面工具给你/你的客户用。199 USDT 起，先聊需求再报价。</p></div>
-    <div class="card"><h3>小团队培训 / 内训</h3><p>基于我的职场/行业实战经验做分享和 SOP 模板，不是纯理论。按场报价，USDT/USDC 结算。</p></div>
-    <div class="card"><h3>定制情报调研</h3><p>想查一个供应商靠不靠谱、一个市场值不值得进、一项政策怎么落地？我们多源搜集 + 交叉核实，给你一份能直接拿来决策的简报。49 USDT 起，先聊需求定范围再报价，最快 48 小时交付。</p></div>
-    <div class="card"><h3>资源对接</h3><p>你有需求，或者手里有资源（渠道、货源、服务、流量），登记给客服机器人，我们帮你对接合适的另一方。对接成功才收服务费，双方自行结算 — 我们只做信息对接，不经手任何资金。</p></div>
-    <div class="card"><h3>行业简报订阅</h3><p>加密早报的付费深度版：空投精选、低费窗口提醒、重点赛道跟踪。免费版每天在 Telegram 频道「<a href="https://t.me/cromsg" target="_blank" rel="noopener">加密脉动 CryptoPulse</a>」更新，先看免费版，再决定要不要深度版。</p></div>
-    <div class="card"><h3>音视频转录 + 摘要</h3><p>发一段录音或视频，拿到三件成品：逐字稿 + .srt 字幕 + 结构化摘要（结论 / 要点 / 待办）。中文 / 英文 / 日文都行，还能跨语言出摘要，比如日文会议出中文摘要。全程在我们自己的机器上处理，不经过任何第三方 AI 云，交付后 7 天删除文件。正常 12 小时内、最长 48 小时交付。注册会员后自助上传下单，用余额支付。</p></div>
+<!-- FACTS -->
+<div class="facts">
+  <div class="wrap facts-grid" data-moment="counter-rolls">
+    <div class="fact"><div class="num"><span data-count>0</span><em>%</em></div><p><span class="en">Bitfinex maker and taker fees</span><span class="zh">Bitfinex maker/taker 费率</span></p></div>
+    <div class="fact"><div class="num"><span data-count>6</span></div><p><span class="en">free tools, no sign-up</span><span class="zh">个免费工具，无需注册</span></p></div>
+    <div class="fact"><div class="num"><span data-count>29</span><em> USDT</em></div><p><span class="en">a 30-minute 1-on-1, from</span><span class="zh">30 分钟 1 对 1 起价</span></p></div>
+    <div class="fact"><div class="num"><span data-count>30</span><em><span class="en"> days</span><span class="zh"> 天</span></em></div><p><span class="en">member trial, free</span><span class="zh">会员免费试用</span></p></div>
+  </div>
+</div>
+<!-- TOOLS -->
+<section class="section" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tools-h"><span class="en">Free tools for daily crypto work</span><span class="zh">日常加密工作的免费工具</span></h2>
+      <p><span class="en">Prices from CoinGecko, network fees from mempool.space and public RPC nodes. Reference values: confirm the final figure in your wallet before you trade.</span><span class="zh">价格来自 CoinGecko，网络费率来自 mempool.space 与公共 RPC 节点。均为参考值，交易前请在钱包中确认最终数字。</span></p>
+    </div>
+    <div class="chips" role="group" aria-label="Tool categories">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true"><span class="en">All tools</span><span class="zh">全部工具</span></button>
+      <button type="button" class="chip" data-filter="calc" aria-pressed="false"><span class="en">Calculate</span><span class="zh">计算</span></button>
+      <button type="button" class="chip" data-filter="live" aria-pressed="false"><span class="en">Live lookups</span><span class="zh">实时查询</span></button>
+      <button type="button" class="chip" data-filter="create" aria-pressed="false"><span class="en">Create</span><span class="zh">生成</span></button>
+    </div>
+    <div class="grid grid--3" id="toolGrid">
+      <article class="card" id="tool-conv" data-cat="calc">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 3 4 4-4 4"/><path d="M21 7H8"/><path d="m7 21-4-4 4-4"/><path d="M3 17h13"/></svg></div>
+        <h3><span class="en">Price converter</span><span class="zh">币价换算</span></h3>
+        <p><span class="en">Convert between BTC, ETH, USDT, USDC and fiat at live rates.</span><span class="zh">BTC、ETH、USDT、USDC 与法币按实时汇率换算。</span></p>
+        <label for="convAmount"><span class="en">Amount</span><span class="zh">金额</span></label>
+        <input id="convAmount" type="number" value="1" min="0" step="any" inputmode="decimal">
+        <div class="row2">
+          <div><label for="convFrom"><span class="en">From</span><span class="zh">从</span></label><select id="convFrom"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option><option>USD</option><option>CNY</option><option>EUR</option></select></div>
+          <div><label for="convTo"><span class="en">To</span><span class="zh">到</span></label><select id="convTo"><option>USD</option><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option><option>CNY</option><option>EUR</option></select></div>
+        </div>
+        <button type="button" class="btn btn--primary tool-btn" onclick="convertPrice()"><span class="en">Convert</span><span class="zh">换算</span></button>
+        <div class="result" id="convResult" aria-live="polite"><span class="en">Result appears here.</span><span class="zh">结果显示在这里。</span></div>
+      </article>
+      <article class="card" id="tool-btc" data-cat="live">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3><span class="en">Bitcoin fee estimator</span><span class="zh">BTC 手续费估算</span></h3>
+        <p><span class="en">Current mempool recommendations in sat/vB, translated into dollars for a typical transfer.</span><span class="zh">当前内存池推荐档位（sat/vB），并换算为普通转账的美元成本。</span></p>
+        <span class="badge"><i></i><span class="en">Live · mempool.space</span><span class="zh">实时 · mempool.space</span></span>
+        <button type="button" class="btn btn--primary tool-btn" onclick="loadBtcFee()"><span class="en">Refresh fees</span><span class="zh">刷新费率</span></button>
+        <div class="result" id="btcFee" aria-live="polite"><span class="en">Loading current fees…</span><span class="zh">正在加载当前费率…</span></div>
+        <div class="stamp" id="btcFeeStamp"></div>
+      </article>
+      <article class="card" id="tool-eth" data-cat="live">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m5 9 7-7 7 7"/><path d="m5 15 7 7 7-7"/></svg></div>
+        <h3><span class="en">Ethereum gas tracker</span><span class="zh">ETH Gas 追踪</span></h3>
+        <p><span class="en">Live gas price in Gwei, with the dollar cost of a plain transfer beside it.</span><span class="zh">实时 Gas 价格（Gwei），旁附普通转账的美元成本。</span></p>
+        <span class="badge"><i></i><span class="en">Live · public RPC</span><span class="zh">实时 · 公共 RPC</span></span>
+        <button type="button" class="btn btn--primary tool-btn" onclick="loadEthGas()"><span class="en">Refresh gas</span><span class="zh">刷新 Gas</span></button>
+        <div class="result" id="ethGas" aria-live="polite"><span class="en">Loading current gas…</span><span class="zh">正在加载当前 Gas…</span></div>
+        <div class="stamp" id="ethGasStamp"></div>
+      </article>
+      <article class="card" id="tool-qr" data-cat="create">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
+        <h3><span class="en">Wallet QR generator</span><span class="zh">钱包二维码生成</span></h3>
+        <p><span class="en">Turn any address or text into a QR code for receiving payment.</span><span class="zh">把任意地址或文本生成收款二维码。</span></p>
+        <label for="qrText"><span class="en">Address or text</span><span class="zh">地址或文本</span></label>
+        <input id="qrText" type="text" placeholder="bc1q… / 0x… / T…" autocomplete="off">
+        <button type="button" class="btn btn--primary tool-btn" onclick="makeQr()"><span class="en">Make QR code</span><span class="zh">生成二维码</span></button>
+        <div class="result" id="qrResult" aria-live="polite"><span class="en">Your QR code appears here.</span><span class="zh">二维码显示在这里。</span></div>
+      </article>
+      <article class="card" id="tool-pnl" data-cat="calc">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+        <h3><span class="en">Profit calculator</span><span class="zh">盈亏计算器</span></h3>
+        <p><span class="en">Buy price, sell price, quantity: profit and percentage in one line.</span><span class="zh">买入价、卖出价、数量：一行得出盈亏与涨跌幅。</span></p>
+        <div class="row2">
+          <div><label for="buyPrice"><span class="en">Buy price</span><span class="zh">买入价</span></label><input id="buyPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="97000"></div>
+          <div><label for="sellPrice"><span class="en">Sell price</span><span class="zh">卖出价</span></label><input id="sellPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="102000"></div>
+        </div>
+        <label for="qty"><span class="en">Quantity</span><span class="zh">数量</span></label>
+        <input id="qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0.5">
+        <button type="button" class="btn btn--primary tool-btn" onclick="calcProfit()"><span class="en">Calculate profit</span><span class="zh">计算盈亏</span></button>
+        <div class="result" id="profitResult" aria-live="polite"><span class="en">Result appears here.</span><span class="zh">结果显示在这里。</span></div>
+      </article>
+      <article class="card" id="tool-pay" data-cat="create">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3><span class="en">USDT payment request</span><span class="zh">USDT 收款单</span></h3>
+        <p><span class="en">A payment QR with amount and network set, ready to send a client.</span><span class="zh">预设金额与网络的收款二维码，可直接发给客户。</span></p>
+        <label for="payAmount"><span class="en">Amount</span><span class="zh">金额</span></label>
+        <input id="payAmount" type="number" value="49" min="0" step="any" inputmode="decimal">
+        <label for="payNetwork"><span class="en">Network</span><span class="zh">网络</span></label>
+        <select id="payNetwork">
+          <option value="USDT_TRC20">USDT · TRC-20</option>
+          <option value="USDT_ERC20">USDT · ERC-20</option>
+          <option value="USDC_ERC20">USDC · ERC-20</option>
+          <option value="USDT_BEP20">USDT · BEP-20</option>
+          <option value="USDT_POLYGON">USDT · Polygon</option>
+          <option value="USDT_ARBITRUM">USDT · Arbitrum</option>
+          <option value="USDT_OPTIMISM">USDT · Optimism</option>
+          <option value="ETH">ETH</option>
+          <option value="BTC">BTC</option>
+          <option value="XMR">XMR</option>
+        </select>
+        <button type="button" class="btn btn--primary tool-btn" onclick="makePayment()"><span class="en">Create payment QR</span><span class="zh">生成收款码</span></button>
+        <div class="result" id="payResult" aria-live="polite"><span class="en">Your payment QR appears here.</span><span class="zh">收款码显示在这里。</span></div>
+      </article>
+    </div>
   </div>
 </section>
-
-<section id="pricing" class="section">
-  <h2>💰 定价 — 稳定币付款，全球可付</h2>
-  <div class="grid pricing">
-    <div class="card"><h3>免费</h3><div class="price">$0</div><p>全部在线工具<br>无需注册<br>无限次使用</p><a class="btn ghost" href="#tools">开始使用</a></div>
-    <div class="card highlight"><h3>30分钟咨询</h3><div class="price">29 USDT</div><p>1对1语音/文字<br>问题清单预审<br>结论+行动步骤</p><button onclick="quickPay(29)">用 USDT 付款预约</button></div>
-    <div class="card"><h3>60分钟深度咨询</h3><div class="price">49 USDT</div><p>深度诊断 + 书面方案<br>模板/SOP 附赠<br>7天内一次答疑</p><button onclick="quickPay(49)">用 USDT 付款预约</button></div>
+<!-- HOW -->
+<section class="section" id="how" style="--h:2" data-moment="pinned-chapters" aria-labelledby="how-h">
+  <div class="wrap mo-pc__grid">
+    <div class="mo-pc__text">
+      <h2 id="how-h" style="font-family:var(--font-display);font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:0 0 10px"><span class="en">Check a trade in three steps</span><span class="zh">三步算清一笔交易</span></h2>
+      <ol class="mo-pc__steps">
+        <li class="mo-pc__step">
+          <h3><span class="mono" style="color:var(--p-accent);font-size:14px;margin-right:10px">01</span><span class="en">Enter the amount</span><span class="zh">输入金额</span></h3>
+          <p><span class="en">Type the trade size and pick spot or futures. The calculator holds the standard tier for each venue.</span><span class="zh">输入交易金额，选择现货或合约。计算器内置各交易所标准档费率。</span></p>
+          <figure class="mo-pc__visual"><div class="app" style="box-shadow:none"><div class="app-body">
+            <div class="fee-cell" style="margin-bottom:10px"><div class="k"><span class="en">TRADE SIZE</span><span class="zh">交易金额</span></div><div class="v">10,000 USDT</div><div class="s"><span class="en">Spot · standard tier</span><span class="zh">现货 · 标准档</span></div></div>
+            <div class="fee-cell"><div class="k"><span class="en">WITH BNB DISCOUNT</span><span class="zh">使用 BNB 折扣</span></div><div class="v">−25%</div><div class="s"><span class="en">Binance spot, maker and taker</span><span class="zh">币安现货，maker 与 taker</span></div></div>
+          </div></div></figure>
+        </li>
+        <li class="mo-pc__step">
+          <h3><span class="mono" style="color:var(--p-accent);font-size:14px;margin-right:10px">02</span><span class="en">Compare the venues</span><span class="zh">对比交易所</span></h3>
+          <p><span class="en">Binance, OKX and Bitfinex side by side, BNB discount included, withdrawal fees in the same table.</span><span class="zh">币安、OKX、Bitfinex 并排对比，含 BNB 折扣，提币费同表呈现。</span></p>
+          <figure class="mo-pc__visual"><div class="app" style="box-shadow:none"><div class="app-body">
+            <table class="fee-table"><tr><th><span class="en">Venue</span><span class="zh">交易所</span></th><th>Maker</th><th>Taker</th></tr>
+            <tr><td>Binance</td><td>0.10%</td><td>0.10%</td></tr>
+            <tr><td>OKX</td><td>0.08%</td><td>0.10%</td></tr>
+            <tr><td>Bitfinex</td><td class="zero">0%</td><td class="zero">0%</td></tr></table>
+          </div></div></figure>
+        </li>
+        <li class="mo-pc__step">
+          <h3><span class="mono" style="color:var(--p-accent);font-size:14px;margin-right:10px">03</span><span class="en">See the exact cost</span><span class="zh">看清确切成本</span></h3>
+          <p><span class="en">Trading fee plus withdrawal fee, in USDT, before you commit. On 10,000 USDT the venue choice alone moves the bill by 10 USDT.</span><span class="zh">交易费加提币费，折算 USDT，下单前算清。1 万 USDT 的交易，选错交易所就多花 10 USDT。</span></p>
+          <figure class="mo-pc__visual"><div class="app" style="box-shadow:none"><div class="app-body">
+            <div class="fee-grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:0">
+              <div class="fee-cell"><div class="k">BINANCE</div><div class="v">10.00</div><div class="s">USDT</div></div>
+              <div class="fee-cell"><div class="k">OKX</div><div class="v">8.00</div><div class="s">USDT</div></div>
+              <div class="fee-cell"><div class="k">BITFINEX</div><div class="v" style="color:var(--p-accent)">0.00</div><div class="s">USDT</div></div>
+            </div>
+            <p class="stamp"><span class="en">Maker fee on 10,000 USDT spot. Rates re-verified 2026-12-07.</span><span class="zh">1 万 USDT 现货 maker 费。费率核实于 2026-12-07。</span></p>
+          </div></div></figure>
+        </li>
+      </ol>
+      <p style="margin-top:22px"><a class="btn" href="/fee-comparison/"><span class="en">Compare exchange fees</span><span class="zh">对比交易所费率</span></a></p>
+    </div>
+    <div class="mo-pc__visuals frame"></div>
   </div>
-  <div class="grid pricing">
-    <div class="card"><h3>定制情报调研</h3><div class="price">49 USDT 起</div><p>供应商核查 / 市场调研<br>政策梳理 / 多语言资料包<br>先定范围再报价</p><a class="btn ghost" href="https://t.me/aiiox_bot" target="_blank" rel="noopener">找客服下单</a></div>
-    <div class="card"><h3>资源对接</h3><div class="price">29 USDT 起</div><p>登记需求或资源免费<br>对接成功才收服务费<br>双方自行结算</p><a class="btn ghost" href="https://t.me/aiiox_bot" target="_blank" rel="noopener">找客服登记</a></div>
-    <div class="card"><h3>简报深度版订阅</h3><div class="price">19 USDT/月</div><p>空投精选 + 低费窗口<br>重点赛道跟踪<br>注册会员先免费试用 30 天（中/英双语）</p><a class="btn ghost" href="/members/?lang=zh">注册会员 · 免费30天</a></div>
-    <div class="card"><h3>转录 + 摘要</h3><div class="price">9 USDT / 30 分钟</div><p>逐字稿 + .srt 字幕 + 结构化摘要<br>免费试用：5 次，每次 ≤5 分钟<br>超时每 30 分钟 +6 USDT · 加急 ×1.5<br>支持注册会员 + 加密货币充值余额支付</p><a class="btn ghost" href="https://aioo.duckdns.org/members/transcribe">自助上传下单</a></div>
+</section>
+<!-- REVIEWS -->
+<section class="section section--surface" id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="reviews-h"><span class="en">Exchange fees and wallet reviews</span><span class="zh">交易所费率与钱包测评</span></h2>
+      <p><span class="en">Fee tables and wallet comparisons, re-verified on a date printed on the page. Affiliate links are disclosed where they appear; your rates never change.</span><span class="zh">费率表与钱包对比，每页标注核实日期。联盟链接在出现处明示，你的费率不受影响。</span></p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="table-scroll"><table class="fee-table" aria-label="Standard tier spot fees">
+          <tr><th><span class="en">Venue</span><span class="zh">交易所</span></th><th>Maker</th><th>Taker</th><th><span class="en">BTC withdrawal</span><span class="zh">BTC 提币</span></th></tr>
+          <tr><td>Binance</td><td>0.10%</td><td>0.10%</td><td>0.0002 BTC</td></tr>
+          <tr><td>OKX</td><td>0.08%</td><td>0.10%</td><td>0.00015 BTC</td></tr>
+          <tr><td>Bitfinex</td><td class="zero">0%</td><td class="zero">0%</td><td>0.0004 BTC</td></tr>
+        </table></div>
+        <p class="stamp"><span class="en">Standard tier. Trading fees re-verified 2026-12-07; withdrawal fees compiled 2026-11-18.</span><span class="zh">标准档。交易费核实于 2026-12-07；提币费整理于 2026-11-18。</span></p>
+        <div class="trust-grid">
+          <div class="trust-item"><b><span class="en">Dated verification</span><span class="zh">标注核实日期</span></b><p><span class="en">Every fee table carries the date it was last checked against the venue's own schedule.</span><span class="zh">每张费率表都标注上次对照官方费率表核实的日期。</span></p></div>
+          <div class="trust-item"><b><span class="en">Affiliate disclosure</span><span class="zh">联盟披露</span></b><p><span class="en">Some links pay a commission. The fee you pay is the same either way, and disclosure sits beside the link.</span><span class="zh">部分链接含佣金。你支付的费率不变，披露文字就在链接旁。</span></p></div>
+          <div class="trust-item"><b><span class="en">Public data sources</span><span class="zh">公开数据来源</span></b><p><span class="en">Live figures come from CoinGecko, mempool.space and public RPC nodes, named on each tool.</span><span class="zh">实时数据来自 CoinGecko、mempool.space 与公共 RPC 节点，每个工具都注明来源。</span></p></div>
+          <div class="trust-item"><b><span class="en">No account needed</span><span class="zh">无需账户</span></b><p><span class="en">Tools run in your browser. Wallet addresses you paste into the QR tool are never stored.</span><span class="zh">工具在浏览器中运行。粘贴到二维码工具的地址不会被保存。</span></p></div>
+        </div>
+        <div class="log" aria-label="Verification log">
+          <div><time>2026-12-07</time><span><span class="en">Trading-fee tables re-verified for Binance, OKX, Bitfinex</span><span class="zh">币安、OKX、Bitfinex 交易费率表复核</span></span></div>
+          <div><time>2026-12-07</time><span><span class="en">Airdrop statuses rechecked, item by item</span><span class="zh">空投状态逐项复核</span></span></div>
+          <div><time>2026-12-07</time><span><span class="en">Software-wallet swap fees re-verified</span><span class="zh">软件钱包兑换费率复核</span></span></div>
+          <div><time>2026-11-18</time><span><span class="en">Withdrawal fees and hardware-wallet data compiled</span><span class="zh">提币费与硬件钱包数据整理</span></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="grid" style="grid-template-columns:1fr;margin-top:0">
+          <a class="card link-card" href="/fee-comparison/">
+            <h3 style="margin-top:0"><span class="en">Exchange fee comparison</span><span class="zh">交易所费率对比</span></h3>
+            <p><span class="en">Spot, futures and withdrawal fees for Binance, OKX and Bitfinex, with a calculator for your trade size.</span><span class="zh">币安、OKX、Bitfinex 现货、合约与提币费，附按你的交易额计算的计算器。</span></p>
+            <span class="go"><span class="en">Compare the fees</span><span class="zh">查看对比</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="card link-card" href="/reviews/hardware-wallets/">
+            <h3 style="margin-top:0"><span class="en">Hardware wallet reviews</span><span class="zh">硬件钱包测评</span></h3>
+            <p><span class="en">Six cold wallets scored on security, signing clarity and fees: Trezor, Ledger, Keystone, Tangem, SafePal, BitBox.</span><span class="zh">六款冷钱包按安全性、签名清晰度与费用评分：Trezor、Ledger、Keystone、Tangem、SafePal、BitBox。</span></p>
+            <span class="go"><span class="en">Read the reviews</span><span class="zh">阅读测评</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="card link-card" href="/reviews/software-wallets/">
+            <h3 style="margin-top:0"><span class="en">Software wallet reviews</span><span class="zh">软件钱包测评</span></h3>
+            <p><span class="en">Six hot wallets, including the swap fee each one hides in its rate: Rabby 0.25%, MetaMask 0.875%.</span><span class="zh">六款热钱包，含各家藏在汇率里的兑换费：Rabby 0.25%、MetaMask 0.875%。</span></p>
+            <span class="go"><span class="en">Read the reviews</span><span class="zh">阅读测评</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="card link-card" href="/airdrop-calendar/">
+            <h3 style="margin-top:0"><span class="en">Airdrop calendar</span><span class="zh">空投日历</span></h3>
+            <p><span class="en">Claim deadlines with countdowns and points programs, checked item by item. Grass Stage 2 pays USDC until 2027-01-22.</span><span class="zh">领取截止倒计时与积分项目，逐项核实。Grass 第二阶段 USDC 领取至 2027-01-22。</span></p>
+            <span class="go"><span class="en">Open the calendar</span><span class="zh">打开日历</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="note">付款流程：点上方按钮 → 扫码或复制地址转账 → 保存 TxID, 通过 <a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">Telegram 客服 @aiiox_bot</a> 发给我们确认, 24h 内排期。推荐 TRC20（手续费最低）。其他网络见下方「扫码付款」区。</p>
-  <div class="result center" id="quickPayResult"></div>
 </section>
-
-<section id="pay" class="section alt">
-  <h2>📷 扫码付款 — 全部收款地址</h2>
-  <p class="section-sub">每个地址都有独立二维码, 用钱包扫码即可付款。转账前务必核对：<b>币种 + 网络 + 地址</b> 三者一致, 选错网络可能导致资产丢失。</p>
-  <div class="grid" id="walletGrid">正在加载收款地址…</div>
-  <p class="note">支持 USDT (TRC-20 / ERC-20 / BEP-20 / Polygon / Arbitrum / Optimism)、USDC、ETH、BTC (SegWit + Legacy)、XMR。EVM 多链共用同一个地址, 但各链资产独立, 请按你钱包所在的链转账。</p>
-  <p class="note">付款后请把 <b>网络 + TxID</b> 发给 <a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">Telegram 客服 @aiiox_bot</a> 确认到账和预约; 没有 Telegram 也可以发邮件到 <a href="mailto:aieiu@outlook.com">aieiu@outlook.com</a>。客服由站长的 AI 助手值守, 一般问题直接处理, 需要站长确认的会转交站长。客服绝不会向你索要私钥/助记词。</p>
+<!-- SERVICES -->
+<section class="section" id="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="services-h"><span class="en">Help beyond the tools</span><span class="zh">工具之外的帮助</span></h2>
+      <p><span class="en">A person answers, not a ticket queue. Pay in USDT or USDC; scheduling is confirmed within 24 hours of payment.</span><span class="zh">由真人回复，不是工单队列。USDT 或 USDC 付款，付款后 24 小时内确认排期。</span></p>
+    </div>
+    <ul class="rows">
+      <li><span class="rn"><b><span class="en">1-on-1 consultation</span><span class="zh">1 对 1 咨询</span></b><small><span class="en">Wallet trouble, a stuck transfer, exchange choice, tool selection. Run the free tools first; book when the problem stays.</span><span class="zh">钱包故障、转账卡住、交易所选择、工具选型。先用免费工具，问题还在再预约。</span></small></span><span class="rv"><span class="en">from 29 USDT</span><span class="zh">29 USDT 起</span></span></li>
+      <li><span class="rn"><b><span class="en">Custom research</span><span class="zh">定制调研</span></b><small><span class="en">Supplier checks, market entry, policy research across sources, delivered as a decision-ready brief.</span><span class="zh">供应商核查、市场进入、政策调研，多源交叉，交付可直接决策的简报。</span></small></span><span class="rv"><span class="en">from 49 USDT</span><span class="zh">49 USDT 起</span></span></li>
+      <li><span class="rn"><b><span class="en">Matchmaking</span><span class="zh">资源对接</span></b><small><span class="en">Register a need or a resource; we connect the two sides. The fee applies on success only, and we never touch the funds.</span><span class="zh">登记需求或资源，我们负责连接双方。成功才收费，且绝不经手资金。</span></small></span><span class="rv"><span class="en">from 29 USDT</span><span class="zh">29 USDT 起</span></span></li>
+      <li><span class="rn"><b><span class="en">Briefing subscription</span><span class="zh">简报订阅</span></b><small><span class="en">The depth edition: airdrop picks, low-fee windows, sector tracking. The free edition runs daily on Telegram.</span><span class="zh">深度版：空投精选、低费窗口、板块追踪。免费版每日在 Telegram 发布。</span></small></span><span class="rv">19 USDT<span class="en">/mo</span><span class="zh">/月</span></span></li>
+      <li><span class="rn"><b><span class="en">Transcription and summary</span><span class="zh">转录与摘要</span></b><small><span class="en">Transcript, .srt subtitles and a structured summary in Chinese, English or Japanese. Processed on our own machines, files deleted after 7 days.</span><span class="zh">逐字稿、.srt 字幕与结构化摘要，中英日三语。在自有机器处理，文件 7 天后删除。</span></small></span><span class="rv">9 USDT<span class="en">/30 min</span><span class="zh">/30 分钟</span></span></li>
+      <li><span class="rn"><b><span class="en">Custom tool development</span><span class="zh">定制工具开发</span></b><small><span class="en">A repeated calculation or lookup, built as a page you or your clients can use. Scoped before quoting.</span><span class="zh">把重复的计算或查询做成你或客户能用的页面。先定范围再报价。</span></small></span><span class="rv"><span class="en">from 199 USDT</span><span class="zh">199 USDT 起</span></span></li>
+      <li><span class="rn"><b><span class="en">Team training</span><span class="zh">团队培训</span></b><small><span class="en">Working sessions and SOP templates drawn from operating experience, priced per session.</span><span class="zh">来自实战经验的工作坊与 SOP 模板，按场次定价。</span></small></span><span class="rv"><span class="en">per session</span><span class="zh">按场次</span></span></li>
+    </ul>
+  </div>
 </section>
-
-<section id="course" class="section alt">
-  <h2>🎓 课程候补名单</h2>
-  <p>我正在基于自己的职场/行业经验打磨一门实战课（不是泛 AI 理论课）。加入候补，上线享早鸟价，并优先获得免费工具 Pro 版。</p>
-  <form onsubmit="joinWaitlist(event)" class="waitlist">
-    <input id="wlContact" placeholder="邮箱 / Telegram / 微信" required>
-    <button type="submit">加入候补 →</button>
-  </form>
-  <div class="result center" id="wlResult"></div>
+<!-- PRICING -->
+<section class="section" id="pricing" style="padding-top:0" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pricing-h"><span class="en">Prices in stablecoins</span><span class="zh">稳定币定价</span></h2>
+      <p><span class="en">Pay in USDT or USDC on the network you already use.</span><span class="zh">用你正在用的网络，以 USDT 或 USDC 付款。</span></p>
+    </div>
+    <div class="no-fees"><b><span class="en">No account fee. No platform cut. No hidden charge.</span><span class="zh">无账户费。无平台抽成。无隐藏收费。</span></b> <span class="en">The price listed is the price paid; only your network fee applies, and TRC-20 carries the lowest.</span><span class="zh">标价即实付价；只需另付网络费，TRC-20 最低。</span></div>
+    <div class="grid grid--3">
+      <article class="card price-card">
+        <h3 style="margin-top:0"><span class="en">Free tools</span><span class="zh">免费工具</span></h3>
+        <div class="amt">0 <em>USDT</em></div>
+        <ul><li><span class="en">All six calculators, unlimited</span><span class="zh">六个计算器，无限次使用</span></li><li><span class="en">Runs in your browser</span><span class="zh">在浏览器中运行</span></li><li><span class="en">Fee tables and reviews included</span><span class="zh">含费率表与测评</span></li></ul>
+        <div class="spacer"></div>
+        <a class="btn" href="#tools"><span class="en">Use the free tools</span><span class="zh">使用免费工具</span></a>
+      </article>
+      <article class="card price-card">
+        <h3 style="margin-top:0"><span class="en">30-minute consultation</span><span class="zh">30 分钟咨询</span></h3>
+        <div class="amt">29 <em>USDT</em></div>
+        <ul><li><span class="en">Voice or text session</span><span class="zh">语音或文字会话</span></li><li><span class="en">Questions reviewed in advance</span><span class="zh">问题提前审阅</span></li><li><span class="en">Conclusions with next steps</span><span class="zh">结论与下一步建议</span></li></ul>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn--primary" onclick="quickPay(29)"><span class="en">Book 30 minutes</span><span class="zh">预约 30 分钟</span></button>
+      </article>
+      <article class="card price-card price-card--hl">
+        <h3 style="margin-top:0"><span class="en">60-minute consultation</span><span class="zh">60 分钟咨询</span></h3>
+        <div class="amt">49 <em>USDT</em></div>
+        <ul><li><span class="en">Deep diagnosis of one problem</span><span class="zh">单个问题深度诊断</span></li><li><span class="en">Written plan and templates</span><span class="zh">书面方案与模板</span></li><li><span class="en">One follow-up within 7 days</span><span class="zh">7 天内一次跟进</span></li></ul>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn--primary" onclick="quickPay(49)"><span class="en">Book 60 minutes</span><span class="zh">预约 60 分钟</span></button>
+      </article>
+      <article class="card price-card">
+        <h3 style="margin-top:0"><span class="en">Custom research</span><span class="zh">定制调研</span></h3>
+        <div class="amt"><span class="en" style="font-size:20px;color:var(--p-muted)">from </span><span class="zh" style="font-size:20px;color:var(--p-muted)"></span>49 <em>USDT</em></div>
+        <ul><li><span class="en">Scope agreed before quoting</span><span class="zh">先定范围再报价</span></li><li><span class="en">Fastest delivery 48 hours</span><span class="zh">最快 48 小时交付</span></li><li><span class="en">Decision-ready brief</span><span class="zh">可直接决策的简报</span></li></ul>
+        <div class="spacer"></div>
+        <a class="btn" href="https://t.me/aiiox_bot" target="_blank" rel="noopener"><span class="en">Request research</span><span class="zh">申请调研</span></a>
+      </article>
+      <article class="card price-card">
+        <h3 style="margin-top:0"><span class="en">Briefing, depth edition</span><span class="zh">简报深度版</span></h3>
+        <div class="amt">19 <em>USDT<span class="en">/mo</span><span class="zh">/月</span></em></div>
+        <ul><li><span class="en">Airdrop picks and fee windows</span><span class="zh">空投精选与低费窗口</span></li><li><span class="en">Members start free for 30 days</span><span class="zh">会员先免费试用 30 天</span></li><li><span class="en">Chinese or English edition</span><span class="zh">中文版或英文版</span></li></ul>
+        <div class="spacer"></div>
+        <a class="btn" href="/members/?lang=en" data-member-link><span class="en">Start free trial</span><span class="zh">开始免费试用</span></a>
+      </article>
+      <article class="card price-card">
+        <h3 style="margin-top:0"><span class="en">Transcription</span><span class="zh">转录服务</span></h3>
+        <div class="amt">9 <em>USDT<span class="en">/30 min</span><span class="zh">/30 分钟</span></em></div>
+        <ul><li><span class="en">Five free trials of 5 minutes</span><span class="zh">5 次 5 分钟免费试用</span></li><li><span class="en">Overtime 6 USDT per 30 minutes</span><span class="zh">超时每 30 分钟 6 USDT</span></li><li><span class="en">Rush delivery at 1.5x</span><span class="zh">加急 1.5 倍</span></li></ul>
+        <div class="spacer"></div>
+        <a class="btn" href="https://t.me/aiiox_bot" target="_blank" rel="noopener"><span class="en">Upload audio</span><span class="zh">上传音频</span></a>
+      </article>
+    </div>
+    <div class="result" id="quickPayResult" aria-live="polite" style="margin-top:20px"><span class="en">Pick a consultation above and its payment QR appears here.</span><span class="zh">选择上方咨询，收款码显示在这里。</span></div>
+    <div class="table-scroll"><table class="compare" aria-label="Consultation comparison">
+      <tr><th></th><th><span class="en">30 minutes · 29 USDT</span><span class="zh">30 分钟 · 29 USDT</span></th><th><span class="en">60 minutes · 49 USDT</span><span class="zh">60 分钟 · 49 USDT</span></th></tr>
+      <tr><td><span class="en">Session</span><span class="zh">会话</span></td><td><span class="en">Voice or text</span><span class="zh">语音或文字</span></td><td><span class="en">Voice or text</span><span class="zh">语音或文字</span></td></tr>
+      <tr><td><span class="en">Questions reviewed in advance</span><span class="zh">问题提前审阅</span></td><td class="yes"><span class="en">Included</span><span class="zh">包含</span></td><td class="yes"><span class="en">Included</span><span class="zh">包含</span></td></tr>
+      <tr><td><span class="en">Written plan</span><span class="zh">书面方案</span></td><td><span class="en">Conclusions and next steps</span><span class="zh">结论与下一步</span></td><td class="yes"><span class="en">Full plan with templates</span><span class="zh">完整方案与模板</span></td></tr>
+      <tr><td><span class="en">Follow-up</span><span class="zh">跟进</span></td><td>—</td><td class="yes"><span class="en">Once within 7 days</span><span class="zh">7 天内一次</span></td></tr>
+    </table></div>
+  </div>
 </section>
-
-<section id="faq" class="section">
-  <h2>FAQ</h2>
-  <details><summary>工具收费吗？数据准吗？</summary><p>工具免费，价格/Gas 走 CoinGecko、mempool.space、公共 RPC 等公开 API，仅供参考，交易前请在钱包里二次确认。</p></details>
-  <details><summary>为什么用 USDT/USDC 收款？</summary><p>跨境无障碍、到账快、手续费低（尤其 TRC20）、不受平台抽成和地域支付限制。法币咨询也可先私聊协商。</p></details>
-  <details><summary>付了款没人理怎么办？</summary><p>每笔付款用 TxID 对单，确认后排期。若 48h 未确认，可凭 TxID 申请原路退回（扣除网络费）。</p></details>
-  <details><summary>你能帮我代投/带单吗？</summary><p>不能。本站只提供工具、教育与咨询，不提供投资建议、不代客理财。</p></details>
+<!-- PAY -->
+<section class="section section--surface" id="pay" aria-labelledby="pay-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pay-h"><span class="en">Pay by QR code</span><span class="zh">扫码付款</span></h2>
+      <p><span class="en">Check three things before sending: asset, network, address. The wrong network can lose the funds.</span><span class="zh">发送前核对三件事：资产、网络、地址。网络选错可能丢币。</span></p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><b><span class="en">Choose asset and network</span><span class="zh">选择资产与网络</span></b><p><span class="en">USDT on TRC-20 carries the lowest network fee. EVM chains share one address; balances stay separate per chain.</span><span class="zh">USDT 走 TRC-20 网络费最低。EVM 各链共用一个地址，余额按链独立。</span></p></div>
+      <div class="step"><span class="n">02</span><b><span class="en">Scan or copy the address</span><span class="zh">扫码或复制地址</span></b><p><span class="en">Every code below is generated from the public address printed under it. Compare both before sending.</span><span class="zh">下方每个二维码都由其下方公开地址生成。发送前请对照核对。</span></p></div>
+      <div class="step"><span class="n">03</span><b><span class="en">Send the TxID for confirmation</span><span class="zh">发送 TxID 确认</span></b><p><span class="en">Message the network and TxID to <a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">@aiiox_bot</a>. Scheduling is confirmed within 24 hours.</span><span class="zh">把网络与 TxID 发给 <a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">@aiiox_bot</a>。24 小时内确认排期。</span></p></div>
+    </div>
+    <div class="grid grid--3" id="walletGrid"></div>
+    <p class="muted" style="margin-top:22px;font-size:14.5px;max-width:80ch"><span class="en">Support is staffed by the owner's AI assistant; anything needing the owner is passed on. Support never asks for a seed phrase or private key. Email: aieiu@outlook.com.</span><span class="zh">客服由站长的 AI 助手值守，需要站长决定的事项会转交。客服绝不会索要助记词或私钥。邮箱：aieiu@outlook.com。</span></p>
+  </div>
 </section>
-
+<!-- COURSE -->
+<section class="section" id="course" aria-labelledby="course-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="course-h"><span class="en">A course from operating experience</span><span class="zh">一门来自实战经验的课程</span></h2>
+      <p><span class="en">A practical course built on workplace and industry experience, in production now. Join the waitlist for early pricing and priority access to the tools' Pro edition.</span><span class="zh">一门基于职场与行业实战经验的实用课程，正在制作中。加入候补名单，获取早鸟价格与工具 Pro 版优先体验。</span></p>
+    </div>
+    <form class="waitlist" onsubmit="joinWaitlist(event)">
+      <input id="wlContact" type="text" required autocomplete="email" aria-label="Email, Telegram or WeChat" placeholder="Email / Telegram / WeChat">
+      <button type="submit" class="btn btn--primary"><span class="en">Join the waitlist</span><span class="zh">加入候补名单</span></button>
+    </form>
+    <div class="result" id="wlResult" aria-live="polite" style="max-width:620px"><span class="en">Leave a contact and we will write when the course opens.</span><span class="zh">留下联系方式，课程开放时我们会通知你。</span></div>
+  </div>
+</section>
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:0" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="faq-h"><span class="en">Questions, answered plainly</span><span class="zh">常见问题，直说答案</span></h2>
+    </div>
+    <div style="margin-top:26px">
+      <details><summary><span class="en">Are the tools free, and how exact are the numbers?</span><span class="zh">工具免费吗？数字有多准？</span></summary><p><span class="en">The tools are free. Prices and gas come from public APIs: CoinGecko, mempool.space and public RPC nodes. They are reference values, so confirm the final figure in your wallet before trading.</span><span class="zh">工具免费。价格与 Gas 来自公开 API：CoinGecko、mempool.space 与公共 RPC 节点。均为参考值，交易前请在钱包中确认最终数字。</span></p></details>
+      <details><summary><span class="en">Why pay in USDT or USDC?</span><span class="zh">为什么用 USDT 或 USDC 付款？</span></summary><p><span class="en">Settlement is fast, cross-border and cheap, TRC-20 especially, with no platform cut. Fiat payment can be arranged in a private conversation.</span><span class="zh">结算快、跨境方便、成本低，TRC-20 尤其如此，且无平台抽成。法币付款可在私下沟通时安排。</span></p></details>
+      <details><summary><span class="en">What if nobody replies after I pay?</span><span class="zh">付款后没人回复怎么办？</span></summary><p><span class="en">Every payment is matched by TxID. If confirmation does not arrive within 48 hours, the payment is refunded to the sending address minus the network fee.</span><span class="zh">每笔付款都按 TxID 对账。若 48 小时内未收到确认，款项将退回发送地址，扣除网络费。</span></p></details>
+      <details><summary><span class="en">Will you trade for me or tell me what to buy?</span><span class="zh">你们会替我交易或告诉我买什么吗？</span></summary><p><span class="en">No. This site provides tools, education and consultation. It gives no investment advice and manages no one's money.</span><span class="zh">不会。本站提供工具、教育与咨询，不提供投资建议，也不代管任何人的资金。</span></p></details>
+      <details><summary><span class="en">Where does transcription audio go?</span><span class="zh">转录的音频会去哪里？</span></summary><p><span class="en">It is processed on our own machines, never sent to a third-party AI cloud, and deleted 7 days after delivery.</span><span class="zh">在自有机器上处理，绝不发送到第三方 AI 云，交付后 7 天删除。</span></p></details>
+      <details><summary><span class="en">Who reads my support messages?</span><span class="zh">谁在看我的客服消息？</span></summary><p><span class="en">The owner's AI assistant staffs first-line support and handles routine questions directly. Anything needing the owner's decision is passed to the owner.</span><span class="zh">站长的 AI 助手负责一线客服，直接处理常规问题。需要站长决定的事项会转交站长。</span></p></details>
+    </div>
+  </div>
+</section>
+<!-- CLOSE -->
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h"><span class="en">Start with the numbers</span><span class="zh">从数字开始</span></h2>
+    <p><span class="en">Run the free tools first. If the problem is bigger than a calculator, a 30-minute 1-on-1 costs 29 USDT.</span><span class="zh">先用免费工具算清。如果问题比计算器大，30 分钟 1 对 1 只需 29 USDT。</span></p>
+    <a class="btn btn--primary" href="#tools"><span class="en">Use the free tools</span><span class="zh">使用免费工具</span></a>
+    <div class="close-word" aria-hidden="true">AIOO</div>
+  </div>
+</section>
+</main>
 <footer>
-  <p><strong>AIOO · aioo.duckdns.org</strong> — One tool, one page.</p>
-  <p>收款：USDT · USDC · BTC · ETH · XMR — 地址与二维码见上方「扫码付款」区</p>
-  <p>客服：<a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">Telegram @aiiox_bot</a> · 邮箱：<a href="mailto:aieiu@outlook.com">aieiu@outlook.com</a>（AI 助手一线值守, 复杂问题转站长）</p>
-  <p class="small">免责声明：本站工具与内容仅供信息与教育用途，不构成投资、法律或税务建议。加密资产价格波动大，请自行尽调。</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="AIOO home"><svg width="30" height="18" viewBox="0 0 64 36" aria-hidden="true"><path d="M6 32a26 26 0 0 1 52 0" fill="none" stroke="#c9a45a" stroke-width="7" stroke-linecap="round"/></svg>AIOO</a>
+        <p><span class="en">The crypto toolkit with verified fees. Free calculators, dated fee tables, and a person to ask when the numbers get hard.</span><span class="zh">费率逐项核实的加密工具台。免费计算器、标注日期的费率表，以及数字算不清时可以问的人。</span></p>
+      </div>
+      <div>
+        <h3><span class="en">Tools</span><span class="zh">工具</span></h3>
+        <a href="#tool-conv"><span class="en">Price converter</span><span class="zh">币价换算</span></a>
+        <a href="#tool-btc"><span class="en">Bitcoin fees</span><span class="zh">BTC 手续费</span></a>
+        <a href="#tool-eth"><span class="en">Ethereum gas</span><span class="zh">ETH Gas</span></a>
+        <a href="#tool-qr"><span class="en">Wallet QR</span><span class="zh">钱包二维码</span></a>
+        <a href="#tool-pnl"><span class="en">Profit calculator</span><span class="zh">盈亏计算</span></a>
+      </div>
+      <div>
+        <h3><span class="en">Reviews</span><span class="zh">测评</span></h3>
+        <a href="/fee-comparison/"><span class="en">Exchange fee comparison</span><span class="zh">交易所费率对比</span></a>
+        <a href="/reviews/hardware-wallets/"><span class="en">Hardware wallets</span><span class="zh">硬件钱包</span></a>
+        <a href="/reviews/software-wallets/"><span class="en">Software wallets</span><span class="zh">软件钱包</span></a>
+        <a href="/airdrop-calendar/"><span class="en">Airdrop calendar</span><span class="zh">空投日历</span></a>
+        <a href="/reviews/"><span class="en">Review center</span><span class="zh">测评中心</span></a>
+      </div>
+      <div>
+        <h3><span class="en">Support</span><span class="zh">支持</span></h3>
+        <a href="https://t.me/aiiox_bot" target="_blank" rel="noopener">Telegram @aiiox_bot</a>
+        <a href="mailto:aieiu@outlook.com">aieiu@outlook.com</a>
+        <a href="/members/?lang=en" data-member-link><span class="en">Member center</span><span class="zh">会员中心</span></a>
+        <a href="#pricing"><span class="en">Pricing</span><span class="zh">定价</span></a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <p class="disclaimer"><span class="en">Tools and content here are for information and education. Nothing on this site is investment, legal or tax advice. Crypto prices move fast; do your own research. Accepted payment: USDT, USDC, BTC, ETH, XMR.</span><span class="zh">本站工具与内容仅供信息与教育用途，不构成投资、法律或税务建议。加密价格波动剧烈，请自行研究。接受付款：USDT、USDC、BTC、ETH、XMR。</span></p>
+    <div class="legal"><span>© 2026 AIOO</span><span><span class="en">Data: CoinGecko · mempool.space · public RPC</span><span class="zh">数据来源：CoinGecko · mempool.space · 公共 RPC</span></span></div>
+  </div>
 </footer>
-
-<script src="config.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<a class="member-cta" id="memberCta" href="/members/?lang=en"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span class="en">Members · free 30-day trial</span><span class="zh">会员 · 免费试用 30 天</span></a>
+<script src="/config.js"></script>
+<script src="/app.js?v=20261207b"></script>
+<script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>

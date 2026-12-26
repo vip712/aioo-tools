@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 交易所手续费对比：Binance vs OKX vs Bitfinex（含实时计算器）</title>
+<meta name="description" content="Binance、OKX、Bitfinex 三家交易所现货/合约/提现手续费全对比。Bitfinex 挂单吃单全免 0%，OKX 现货挂单 0.08%，Binance 吃单 0.10%。输入金额实时计算你的交易成本。交易费率已于 2026-12-07 复核。">
+<meta name="keywords" content="交易所手续费,手续费对比,Binance费率,OKX费率,Bitfinex零费率,exchange fee comparison,binance vs okx">
+<link rel="canonical" href="https://aioo.duckdns.org/fee-comparison/">
+<meta property="og:title" content="2026 交易所手续费对比：Binance vs OKX vs Bitfinex">
+<meta property="og:description" content="三家实测费率 + 实时计算器。Bitfinex 零费率时代，你选对了吗？">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aioo.duckdns.org/fee-comparison/">
+<style>
+:root{color-scheme:dark;--bg:#0f1420;--card:#161d2e;--line:#2a3348;--txt:#e8eaf0;--mut:#9aa3b2;--acc:#f0b90b;--green:#7ee2a8}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--txt)}
+.langbtn{background:#1c2438;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.85rem}
+.hero{padding:44px 0 8px}
+.hero h1{font-size:2rem;margin:0 0 10px}
+.hero .sub{color:var(--mut);line-height:1.8;margin:0 0 8px}
+.hero .meta{font-size:.8rem;color:var(--mut)}
+.hook{background:linear-gradient(135deg,#3a2b00,#1c2438);border:1px solid #6b5416;border-radius:12px;padding:16px 20px;margin:22px 0;font-size:.95rem;line-height:1.7}
+section.block{margin:38px 0}
+h2.sec{font-size:1.35rem;margin:0 0 6px}
+p.desc{color:var(--mut);font-size:.9rem;line-height:1.8;margin:0 0 16px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.calc .row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1}
+.field label{font-size:.8rem;color:var(--mut)}
+.field input,.field select{background:#0d1322;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px 12px;font-size:1rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;background:transparent;border:0;color:var(--mut);padding:10px;cursor:pointer;font-size:.95rem}
+.seg button.on{background:var(--acc);color:#111;font-weight:700}
+.check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--mut)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+.rcard{background:#0d1322;border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
+.rcard.best{border-color:var(--green)}
+.rcard .rname{font-weight:700;margin-bottom:8px}
+.rcard .rfee{font-size:1.7rem;font-weight:800;color:var(--acc)}
+.rcard .rrate{font-size:.82rem;color:var(--mut);margin:4px 0 12px}
+.badge{position:absolute;top:-11px;right:12px;background:var(--green);color:#06270f;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 12px}
+.cta{display:block;text-align:center;background:var(--acc);color:#111;font-weight:700;border-radius:8px;padding:10px;text-decoration:none;font-size:.92rem}
+.cta.ghost{background:transparent;border:1px solid var(--acc);color:var(--acc)}
+table.fee{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0 8px}
+table.fee th,table.fee td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+table.fee th{background:#1a2236;color:var(--mut);font-weight:600;font-size:.82rem}
+table.fee td.num{font-variant-numeric:tabular-nums}
+.hl{color:var(--green);font-weight:700}
+.note{font-size:.82rem;color:var(--mut);line-height:1.7}
+.faq{margin:10px 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--mut);line-height:1.8;font-size:.92rem;margin:10px 0 4px}
+footer{border-top:1px solid var(--line);padding:22px 0 46px;color:var(--mut);font-size:.8rem;line-height:1.8}
+footer a{color:var(--acc);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.en{display:none}
+html[lang="en"] .en{display:inline}
+html[lang="en"] .zh{display:none}
+html[lang="en"] p.en,html[lang="en"] div.en,html[lang="en"] h1.en,html[lang="en"] h2.en{display:block}
+html[lang="en"] span.en{display:inline}
+@media(max-width:600px){.hero h1{font-size:1.55rem}table.fee{font-size:.82rem}table.fee th,table.fee td{padding:8px}}
+</style>
+</head>
+<body>
+<!-- aioo-member-cta --><div class="aioo-member-cta" style="position:fixed;top:80px;right:14px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><a href="https://aioo.duckdns.org/members/?lang=zh" target="_blank" rel="noopener" style="background:#f59e0b;color:#1a1a1a;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28)">会员注册 · 免费试用30天</a><a href="https://aioo.duckdns.org/members/?lang=zh" target="_blank" rel="noopener" style="background:rgba(13,20,36,.92);color:#e8eef7;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;line-height:1;text-decoration:none;border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 14px rgba(0,0,0,.28)">会员登录</a></div>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="/reviews/">📊 <span class="zh">AIOO 加密测评站</span><span class="en">AIOO Crypto Reviews</span></a>
+<button class="langbtn" onclick="toggleLang()">EN / 中文</button>
+</header>
+
+<section class="hero">
+<h1><span class="zh">2026 交易所手续费对比</span><span class="en">2026 Exchange Fee Comparison</span></h1>
+<p class="sub"><span class="zh">Binance · OKX · Bitfinex 三家实测费率。输入你的交易金额，算清每一笔成本。</span>
+<span class="en">Tested fee data for Binance, OKX and Bitfinex. Enter your trade size and see your exact cost.</span></p>
+<p class="meta"><span class="zh">交易费率复核于 2026-12-07 · 标准等级费率（OKX 为全球 Regular 档） · 交易所可能随时调整，以下单时官网为准</span>
+<span class="en">Trading fees re-verified 2026-12-07 · Standard tier (OKX: global Regular) · Exchanges may adjust rates — check the official site before trading</span></p>
+</section>
+
+<div class="hook">
+<span class="zh">🔥 <b>Bitfinex 自 2025 年 12 月起现货 / 合约挂单吃单手续费全免（0%）</b>——不是限时活动，是标准费率。零费率时代，你选对交易平台了吗？</span>
+<span class="en">🔥 <b>Bitfinex has charged 0% maker/taker on spot &amp; futures since Dec 2025</b> — not a promo, the standard schedule. Zero-fee era: are you on the right venue?</span>
+</div>
+
+<section class="block">
+<h2 class="sec"><span class="zh">🧮 手续费计算器</span><span class="en">🧮 Fee Calculator</span></h2>
+<p class="desc"><span class="zh">按标准等级费率计算；返佣 / 平台币折扣叠加后实际成本更低。</span>
+<span class="en">Standard-tier rates; rebates and token discounts lower your real cost further.</span></p>
+<div class="calc">
+<div class="row">
+<div class="field">
+<label><span class="zh">交易金额 (USDT)</span><span class="en">Trade size (USDT)</span></label>
+<input id="amt" type="number" value="10000" min="1" oninput="calc()">
+</div>
+<div class="field">
+<label><span class="zh">市场</span><span class="en">Market</span></label>
+<div class="seg" id="mktSeg">
+<button class="on" data-v="spot" onclick="setSeg('mktSeg',this)"><span class="zh">现货</span><span class="en">Spot</span></button>
+<button data-v="fut" onclick="setSeg('mktSeg',this)"><span class="zh">合约</span><span class="en">Futures</span></button>
+</div>
+</div>
+<div class="field">
+<label><span class="zh">方向</span><span class="en">Side</span></label>
+<div class="seg" id="sideSeg">
+<button data-v="maker" onclick="setSeg('sideSeg',this)"><span class="zh">挂单 Maker</span><span class="en">Maker</span></button>
+<button class="on" data-v="taker" onclick="setSeg('sideSeg',this)"><span class="zh">吃单 Taker</span><span class="en">Taker</span></button>
+</div>
+</div>
+</div>
+<div class="row">
+<label class="check"><input type="checkbox" id="bnb" onchange="calc()">
+<span class="zh">Binance 使用 BNB 抵扣（现货 -25%，合约挂单/吃单均 -10%）</span>
+<span class="en">Pay Binance fees in BNB (spot −25%, futures maker/taker −10%)</span></label>
+</div>
+<div class="results" id="results"></div>
+</div>
+</section>
+
+<section class="block">
+<h2 class="sec"><span class="zh">📋 现货交易费率</span><span class="en">📋 Spot Trading Fees</span></h2>
+<table class="fee">
+<tr><th><span class="zh">交易所</span><span class="en">Exchange</span></th><th><span class="zh">挂单 Maker</span><span class="en">Maker</span></th><th><span class="zh">吃单 Taker</span><span class="en">Taker</span></th><th><span class="zh">平台币抵扣</span><span class="en">Token discount</span></th></tr>
+<tr><td>Binance</td><td class="num">0.10%</td><td class="num">0.10%</td><td><span class="zh">BNB 抵扣 -25% → 0.075%</span><span class="en">BNB −25% → 0.075%</span></td></tr>
+<tr><td>OKX</td><td class="num hl">0.08%</td><td class="num">0.10%</td><td><span class="zh">OKB 持仓阶梯折扣</span><span class="en">Tiered OKB discounts</span></td></tr>
+<tr><td>Bitfinex</td><td class="num hl">0%</td><td class="num hl">0%</td><td><span class="zh">—（本就全免）</span><span class="en">— (already zero)</span></td></tr>
+</table>
+</section>
+
+<section class="block">
+<h2 class="sec"><span class="zh">📋 合约费率（U 本位）</span><span class="en">📋 Futures Fees (USDT-margined)</span></h2>
+<table class="fee">
+<tr><th><span class="zh">交易所</span><span class="en">Exchange</span></th><th><span class="zh">挂单 Maker</span><span class="en">Maker</span></th><th><span class="zh">吃单 Taker</span><span class="en">Taker</span></th><th><span class="zh">平台币抵扣</span><span class="en">Token discount</span></th></tr>
+<tr><td>Binance</td><td class="num">0.02%</td><td class="num">0.05%</td><td><span class="zh">BNB 抵扣 -10% → 挂单 0.018% / 吃单 0.045%</span><span class="en">BNB −10% → maker 0.018% / taker 0.045%</span></td></tr>
+<tr><td>OKX</td><td class="num">0.02%</td><td class="num">0.05%</td><td><span class="zh">OKB 持仓阶梯折扣</span><span class="en">Tiered OKB discounts</span></td></tr>
+<tr><td>Bitfinex</td><td class="num hl">0%</td><td class="num hl">0%</td><td><span class="zh">—（本就全免）</span><span class="en">— (already zero)</span></td></tr>
+</table>
+<p class="note"><span class="zh">注：合约还有资金费率（多空之间定期结算，不归交易所），持仓过夜的成本要另算。</span>
+<span class="en">Note: perpetuals also have funding rates (peer-to-peer, not exchange revenue) — factor those in for overnight positions.</span></p>
+</section>
+
+<section class="block">
+<h2 class="sec"><span class="zh">📋 提现手续费</span><span class="en">📋 Withdrawal Fees</span></h2>
+<table class="fee">
+<tr><th><span class="zh">币种 / 网络</span><span class="en">Asset / Network</span></th><th>Binance</th><th>OKX</th><th>Bitfinex</th></tr>
+<tr><td>BTC</td><td class="num">0.00002 BTC</td><td class="num">≈0.000015 BTC</td><td><span class="zh">按网络实时</span><span class="en">Network rate</span></td></tr>
+<tr><td>ETH (ERC20)</td><td class="num">0.00015 ETH</td><td><span class="zh">按网络</span><span class="en">Network rate</span></td><td><span class="zh">按网络实时</span><span class="en">Network rate</span></td></tr>
+<tr><td>USDT (TRC20)</td><td class="num">2 USDT</td><td class="num">≈1–2.6 USDT</td><td><span class="zh">按网络实时</span><span class="en">Network rate</span></td></tr>
+</table>
+<p class="note"><span class="zh">提现费按次、按网络固定收取，与交易费分开。小额频繁提现时提现费占比可能超过交易费；TRC20 通常是最便宜的 USDT 提现网络。OKX / Bitfinex 的提现费随网络拥堵浮动，以提币页面显示为准。</span>
+<span class="en">Withdrawal fees are flat per transaction and network-based, separate from trading fees. For small frequent withdrawals they can exceed trading fees; TRC20 is usually cheapest for USDT. OKX / Bitfinex fees float with congestion — check the withdrawal screen.</span></p>
+</section>
+
+<section class="block">
+<h2 class="sec"><span class="zh">💡 为什么 Bitfinex 能做到零费率？</span><span class="en">💡 How can Bitfinex offer zero fees?</span></h2>
+<p class="desc"><span class="zh">Bitfinex 自 2025 年 12 月 17 日起，将现货、杠杆、合约、OTC 的挂单和吃单手续费全部降为 0%，不设交易量门槛。这不是限时促销，而是标准费率。但注意：提现费、合约资金费率、法币通道费用另计；且部分地区（如美国）不可用。费率政策可能调整，大额交易前建议去官网再确认一次。</span>
+<span class="en">Since Dec 17, 2025, Bitfinex charges 0% maker/taker across spot, margin, derivatives and OTC with no volume requirement. This is the standard schedule, not a promo. Note: withdrawal fees, funding rates and fiat-channel fees still apply; unavailable in some regions (e.g. the US). Policies can change — re-check the official site before large trades.</span></p>
+</section>
+
+<section class="block">
+<h2 class="sec"><span class="zh">❓ 常见问题</span><span class="en">❓ FAQ</span></h2>
+<div class="faq">
+<details>
+<summary><span class="zh">挂单 (Maker) 和吃单 (Taker) 有什么区别？</span><span class="en">What is the difference between maker and taker?</span></summary>
+<p><span class="zh">挂单是把限价单挂在订单簿上等待成交（提供流动性），吃单是直接吃掉订单簿上的现有单子（拿走流动性）。交易所通常给挂单更低的费率，鼓励做市。</span>
+<span class="en">Makers place limit orders that rest on the book (adding liquidity); takers fill existing orders (removing liquidity). Exchanges usually charge makers less to encourage market making.</span></p>
+</details>
+<details>
+<summary><span class="zh">Binance 的 BNB 抵扣值得开吗？</span><span class="en">Is Binance's BNB discount worth enabling?</span></summary>
+<p><span class="zh">用 BNB 抵扣现货手续费打 75 折（0.10% → 0.075%），合约 9 折（挂单 0.018%、吃单 0.045%）。如果你本来就持有 BNB，相当于白捡的折扣；专门为此买入 BNB 则要考虑币价波动风险。</span>
+<span class="en">Paying in BNB cuts spot fees by 25% (0.10% → 0.075%) and futures maker/taker fees by 10%. Free discount if you already hold BNB; buying BNB just for this adds price risk.</span></p>
+</details>
+<details>
+<summary><span class="zh">Bitfinex 零费率是永久的吗？</span><span class="en">Is Bitfinex zero-fee permanent?</span></summary>
+<p><span class="zh">这是 Bitfinex 自 2025 年 12 月起的标准费率，不是限时活动。但交易所保留调整权利，大额交易前建议去官网再确认一次。</span>
+<span class="en">It has been the standard schedule since December 2025, not a limited promo. The exchange can still revise it — re-check the official site before large trades.</span></p>
+</details>
+<details>
+<summary><span class="zh">提现手续费和交易手续费是一回事吗？</span><span class="en">Are withdrawal fees the same as trading fees?</span></summary>
+<p><span class="zh">不是。交易手续费按成交金额比例收，提现手续费按次、按网络固定收。小额频繁提现时，提现费占比可能超过交易费——选对网络（TRC20 通常最便宜）也很重要。</span>
+<span class="en">No. Trading fees scale with volume; withdrawal fees are flat per transaction and network-based. For small frequent withdrawals they can exceed trading fees — picking the right network (usually TRC20 for USDT) matters.</span></p>
+</details>
+<details>
+<summary><span class="zh">通过本站返佣链接注册有什么好处？</span><span class="en">What is the benefit of signing up via this site's referral links?</span></summary>
+<p><span class="zh">你的费率不受影响；交易所会把部分手续费返还给本站，用于维持服务器和内容更新。部分平台新用户通过返佣链接注册还有额外返佣。</span>
+<span class="en">Your rates are unaffected; the exchange shares part of the fee with us to keep the site running. Some platforms offer new users extra rebates via referral links.</span></p>
+</details>
+</div>
+</section>
+
+<footer>
+<span class="zh">披露：本站部分链接为返佣链接。通过链接注册并交易，交易所会将部分手续费返还给本站用于维持运营，你的费率不受影响。交易费率已于 2026-12-07 复核（提现费为 2026-11-18 整理口径），交易所可能随时调整，以下单时官网为准。<br>🔗 友情链接：<a href="https://vip712.github.io/aioo/">🧰 Aioo 加密工具箱</a> · <a href="https://vip712.github.io/aiee/">📰 CryptoPulse 加密脉动</a> · <a href="https://aiee.neocities.org/guides/exchange-fees">📖 英文版手续费详解</a><br>📢 Telegram：<a href="https://t.me/cromsg">加密脉动频道</a> · <a href="https://t.me/cromsn">读者讨论群</a></span>
+<span class="en">Disclosure: some links are referral links. The exchange shares part of the trading fee with us; your rates are unaffected. Trading fees re-verified 2026-12-07 (withdrawal fees compiled 2026-11-18) — exchanges may adjust rates, check the official site before trading.<br>🔗 Links: <a href="https://vip712.github.io/aioo/">🧰 Aioo Crypto Toolbox</a> · <a href="https://vip712.github.io/aiee/">📰 CryptoPulse Crypto News</a> · <a href="https://aiee.neocities.org/guides/exchange-fees">📖 English fee guide</a><br>📢 Telegram: <a href="https://t.me/cromsg">CryptoPulse Channel</a> · <a href="https://t.me/cromsn">Discussion Group</a></span>
+</footer>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"挂单 (Maker) 和吃单 (Taker) 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"挂单是把限价单挂在订单簿上等待成交（提供流动性），吃单是直接吃掉订单簿上的现有单子（拿走流动性）。交易所通常给挂单更低的费率。"}},
+{"@type":"Question","name":"Binance 的 BNB 抵扣值得开吗？","acceptedAnswer":{"@type":"Answer","text":"用 BNB 抵扣现货手续费打 75 折（0.10%→0.075%），合约 9 折。本来就持有 BNB 就是白捡的折扣。"}},
+{"@type":"Question","name":"Bitfinex 零费率是永久的吗？","acceptedAnswer":{"@type":"Answer","text":"这是 Bitfinex 自 2025 年 12 月起的标准费率，不是限时活动，但交易所保留调整权利。"}},
+{"@type":"Question","name":"提现手续费和交易手续费是一回事吗？","acceptedAnswer":{"@type":"Answer","text":"不是。交易手续费按成交金额比例收，提现手续费按次、按网络固定收。"}}
+]}
+</script>
+<script>
+var REF = {
+  binance: 'https://account.binance.com/register?registerChannel=user_center&ref=392708322',
+  okx: 'https://www.mitnpkwxvfr.net/join/PFVFLPPF',
+  bitfinex: 'https://www.bitfinex.com/sign-up?refcode=TNGv8_p9T'
+};
+var FEES = {
+  binance:  { spot: {maker: 0.001,  taker: 0.001},  fut: {maker: 0.0002, taker: 0.0005} },
+  okx:      { spot: {maker: 0.0008, taker: 0.001},  fut: {maker: 0.0002, taker: 0.0005} },
+  bitfinex: { spot: {maker: 0,      taker: 0},      fut: {maker: 0,      taker: 0} }
+};
+var NAMES = { binance: 'Binance', okx: 'OKX', bitfinex: 'Bitfinex' };
+var CUR = 'zh';
+function lang(){ return CUR; }
+function setLang(l){
+  CUR = (l === 'en') ? 'en' : 'zh';
+  document.documentElement.setAttribute('lang', CUR === 'en' ? 'en' : 'zh-CN');
+  try{ localStorage.setItem('cr-lang', document.documentElement.getAttribute('lang')); }catch(e){}
+}
+function toggleLang(){ setLang(CUR === 'en' ? 'zh' : 'en'); calc(); }
+function setSeg(id, btn){
+  var seg = document.getElementById(id);
+  for(var i = 0; i < seg.children.length; i++) seg.children[i].classList.remove('on');
+  btn.classList.add('on');
+  calc();
+}
+function segVal(id){
+  var seg = document.getElementById(id);
+  for(var i = 0; i < seg.children.length; i++)
+    if(seg.children[i].classList.contains('on')) return seg.children[i].getAttribute('data-v');
+  return null;
+}
+function calc(){
+  var en = lang() === 'en';
+  var amt = parseFloat(document.getElementById('amt').value) || 0;
+  var mkt = segVal('mktSeg'), side = segVal('sideSeg');
+  var useBnb = document.getElementById('bnb').checked;
+  var out = [];
+  ['binance','okx','bitfinex'].forEach(function(k){
+    var rate = FEES[k][mkt][side];
+    if(k === 'binance' && useBnb){
+      if(mkt === 'spot') rate = 0.00075;
+      else if(side === 'taker') rate = 0.00045;
+      else if(side === 'maker') rate = 0.00018;
+    }
+    out.push({ k: k, fee: amt * rate, rate: rate });
+  });
+  var min = Math.min.apply(null, out.map(function(o){ return o.fee; }));
+  var html = '';
+  out.forEach(function(o){
+    var best = (o.fee === min && amt > 0);
+    var ctaTxt = en ? ('Sign up on ' + NAMES[o.k]) : ('前往 ' + NAMES[o.k] + ' 注册');
+    html += '<div class="rcard' + (best ? ' best' : '') + '">'
+      + (best ? '<span class="badge">' + (en ? 'CHEAPEST' : '最便宜') + '</span>' : '')
+      + '<div class="rname">' + NAMES[o.k] + '</div>'
+      + '<div class="rfee">' + o.fee.toFixed(2) + ' USDT</div>'
+      + '<div class="rrate">' + (en ? 'Effective rate ' : '实际费率 ') + (o.rate * 100).toFixed(o.rate === 0 ? 0 : 3) + '%</div>'
+      + '<a class="cta' + (best ? '' : ' ghost') + '" href="' + REF[o.k] + '" target="_blank" rel="noopener sponsored">' + ctaTxt + '</a>'
+      + '</div>';
+  });
+  document.getElementById('results').innerHTML = html;
+}
+try{ setLang((localStorage.getItem('cr-lang')||'').indexOf('zh')===0 ? 'zh' : 'en'); }catch(e){ setLang('en'); }
+calc();
+</script>
+</body>
+</html>
